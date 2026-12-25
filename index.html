@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thiệp và bao lì xì Tết</title>
+<meta name="claude:search" content="Trang làm thiệp Tết và bao lì xì năm Đinh Mùi 2027 (Tet card and red envelope maker). Gõ tên và lời chúc, chọn một trong bốn mẫu vẽ con dê: sơn mài, gạch bông, tranh khắc gỗ, dê con. Tải ảnh để gửi hoặc PDF khổ A4 để in, cắt và gấp. Bốn mảng màu lớn, mỗi mẫu một màu nền.">
+<link rel="stylesheet" href="phong.css">
+<link rel="stylesheet" href="kieu.css">
+</head>
+<body>
+<header>
+  <h1>Thiệp và bao lì xì Tết</h1>
+  <p id="ngay">Tết Đinh Mùi: thứ Bảy 6/2/2027</p>
+</header>
+<main>
+  <section id="mau" aria-label="Chọn mẫu"></section>
+  <section id="lam" aria-label="Viết và tải về">
+    <div id="ban">
+      <div role="group" id="xem" aria-label="Xem phần nào">
+        <button type="button" data-x="thiep" aria-pressed="true">Thiệp</button>
+        <button type="button" data-x="bao" aria-pressed="false">Bao lì xì</button>
+        <button type="button" data-x="in" aria-pressed="false">Tờ in A4</button>
+      </div>
+      <div id="tranh" aria-live="off"></div>
+      <p id="chuthich"></p>
+    </div>
+    <form id="don" autocomplete="off">
+      <h2 id="tenmau"></h2>
+      <label for="to">Gửi ai</label>
+      <input id="to" maxlength="70" placeholder="Ông bà ngoại">
+      <label for="title">Dòng chữ lớn trên thiệp</label>
+      <input id="title" maxlength="40" list="dsTitle" placeholder="Chúc Mừng Năm Mới">
+      <datalist id="dsTitle"><option>Chúc Mừng Năm Mới</option><option>Cung Chúc Tân Xuân</option><option>Tết Đinh Mùi 2027</option><option>Vạn Sự Như Ý</option></datalist>
+      <label for="msg">Lời chúc</label>
+      <textarea id="msg" rows="4" maxlength="320" placeholder="Viết lời chúc của bạn"></textarea>
+      <div class="goi" id="goiMsg" role="group" aria-label="Lời chúc gợi ý"></div>
+      <label for="from">Người gửi</label>
+      <input id="from" maxlength="60" placeholder="Tên bạn">
+      <label for="wish">Dòng chữ trên bao lì xì</label>
+      <input id="wish" maxlength="40" placeholder="Hay ăn chóng lớn">
+      <div class="goi" id="goiWish" role="group" aria-label="Chữ trên bao gợi ý"></div>
+      <p id="la" hidden></p>
+      <div id="nut">
+        <button type="button" class="to" id="taiAnh"></button>
+        <button type="button" id="gui" hidden>Gửi ảnh</button>
+        <fieldset id="kieuIn"><legend>Khi in</legend>
+          <label><input type="radio" name="kin" id="kGap" value="gap" checked> Thiệp gấp đôi, 10 × 14 cm</label>
+          <label><input type="radio" name="kin" id="kBon" value="bon"> Bốn thiệp phẳng trên một tờ</label>
+          <label><input type="radio" name="kin" id="kBao" value="bao"> Bao lì xì, 8 × 16,5 cm</label>
+        </fieldset>
+        <button type="button" class="to" id="taiPdf">Tải PDF khổ A4</button>
+        <button type="button" id="in" hidden>In ngay</button>
+      </div>
+      <p id="bao" role="status"></p>
+    </form>
+  </section>
+  <section id="cach">
+    <div><h2>In cho đúng cỡ</h2>
+      <p>Chọn khổ A4 và tỷ lệ 100% (hoặc “Kích thước thực”), tắt “Vừa trang giấy”. In xong, đo vạch ở mép dưới tờ giấy: đúng 5 cm là chuẩn.</p>
+      <p>Giấy định lượng 120 đến 150 gsm vừa cho bao lì xì, 180 đến 250 gsm đẹp cho thiệp.</p></div>
+    <div><h2>Gấp bao lì xì</h2>
+      <p>Cắt theo nét liền. Gấp mép bên và mép dưới vào trong, bôi hồ lên phần gạch chéo, rồi gập mặt sau đè lên.</p>
+      <p>Bao rộng 8 cm, dài 16,5 cm, vừa tờ 500.000 đồng để thẳng.</p></div>
+    <div><h2>Gấp thiệp</h2>
+      <p>Cắt viền ngoài. Gập nửa trên ra sau lưng, rồi gập đôi lần nữa sao cho mặt có dòng chữ lớn nằm ngoài.</p>
+      <p>Tờ giấy chỉ in một mặt, nên máy in nào cũng làm được.</p></div>
+  </section>
+</main>
+<footer>Mọi thứ bạn gõ chỉ nằm trong trình duyệt này, không gửi đi đâu.</footer>
+<div id="giay" aria-hidden="true"></div>
+<script src="chu.js"></script>
+<script src="ve.js"></script>
+<script src="mau/son-mai.js"></script>
+<script src="mau/gach.js"></script>
+<script src="mau/khac.js"></script>
+<script src="mau/de-con.js"></script>
+<script src="to-in.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
